@@ -482,6 +482,7 @@ html[lang="en"] .countdown-panel {
 
 /* --- 4.1 标题 ------------------------------------------------------------ */
 .countdown-title {
+    margin: 0 0 8px;
     font-size: clamp(17px, 2vw, 24px);
     font-weight: 700;
     line-height: 1.55;
@@ -498,7 +499,7 @@ html[lang="en"] .countdown-panel {
 .mode-switch {
     display: inline-flex;
     gap: 2px;
-    margin: 18px 0 14px;
+    margin: 0 0 16px;
     padding: 3px;
     border: 1px solid var(--ink-line);
     border-radius: var(--radius-pill);
@@ -1308,12 +1309,13 @@ html[lang="en"] .countdown-panel {
     }
 
     .countdown-title {
+        margin: 0 0 6px;
         font-size: clamp(16px, 4.4vw, 21px);
         line-height: 1.5;
     }
 
     .mode-switch {
-        margin: 14px 0 11px;
+        margin: 0 0 12px;
     }
 
     .mode-btn {
@@ -1413,12 +1415,13 @@ html[lang="en"] .countdown-panel {
     }
 
     .countdown-title {
+        margin: 0 0 4px;
         font-size: clamp(15px, 2.4vw, 20px);
         line-height: 1.45;
     }
 
     .mode-switch {
-        margin: 10px 0 8px;
+        margin: 0 0 8px;
     }
 
     .countdown-sub {

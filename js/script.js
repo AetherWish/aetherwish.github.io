@@ -947,6 +947,7 @@
     const BACKGROUND_TINT_SIZE = 32;
     const BACKGROUND_TINT_BRAND_HUE = 340; // 站点原本的玫瑰色，混合后保留品牌感
     const BACKGROUND_TINT_HUE_MIX = 0.62;
+    const BACKGROUND_TINT_LIGHT_ALPHA_SCALE = 0.45; // 浅色模式只保留约四成遮罩强度
     const BACKGROUND_TINT_KEYS = ['--mask-deep', '--mask-rose', '--mask-apricot'];
     const backgroundTintCache = new Map();
 
@@ -1089,18 +1090,19 @@
         const alphaBoost = clampNumber((averageLightness - 0.55) * 0.12, -0.02, 0.04);
         const deepAlpha = clampNumber(0.4 + alphaBoost, 0.34, 0.46);
 
-        function makeTintSet(baseLightness) {
+        function makeTintSet(baseLightness, alphaScale) {
+            const alpha = deepAlpha * alphaScale;
             return {
-                '--mask-deep': formatTint(hue, saturation, baseLightness, deepAlpha),
-                '--mask-rose': formatTint(hue + 8, saturation * 0.96, baseLightness + 0.1, deepAlpha * 0.78),
-                '--mask-apricot': formatTint(hue + 28, saturation * 0.88, baseLightness + 0.2, deepAlpha * 0.6)
+                '--mask-deep': formatTint(hue, saturation, baseLightness, alpha),
+                '--mask-rose': formatTint(hue + 8, saturation * 0.96, baseLightness + 0.1, alpha * 0.78),
+                '--mask-apricot': formatTint(hue + 28, saturation * 0.88, baseLightness + 0.2, alpha * 0.6)
             };
         }
 
-        // 浅色模式用更亮的遮罩，避免整页被压得过沉；深色模式保持原来的暗度
+        // 浅色模式大幅降低遮罩可见性，让插画本身更透亮；深色模式保持原来的压暗程度
         return {
-            light: makeTintSet(0.34),
-            dark: makeTintSet(0.26)
+            light: makeTintSet(0.34, BACKGROUND_TINT_LIGHT_ALPHA_SCALE),
+            dark: makeTintSet(0.26, 1)
         };
     }
 
