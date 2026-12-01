@@ -90,6 +90,9 @@
             themeToDark: '切换到深色模式',
             themeToLight: '切换到浅色模式',
 
+            /* 左上角外链入口（图标按钮，只有无障碍标签） */
+            peachLabel: '桃子',
+
             /* 页脚 */
             copyright: '<a href="mailto:philia093@cyrene.icu">网站建议与不良信息反馈</a> / <a href="/content-notice/">本站内容说明</a>',
 
@@ -154,6 +157,9 @@
             themeToggle: 'Dark mode',
             themeToDark: 'Switch to dark mode',
             themeToLight: 'Switch to light mode',
+
+            /* 左上角外链入口（图标按钮，只有无障碍标签） */
+            peachLabel: 'Peach',
 
             copyright: '<a href="mailto:philia093@cyrene.icu">Website feedback</a> / <a href="/content-notice/">Content Notice</a>',
 
@@ -378,6 +384,14 @@
             const infoClose = document.getElementById('timeInfoClose');
             if (infoClose) {
                 infoClose.setAttribute('aria-label', this.t('timeInfoClose'));
+            }
+
+            // 左上角外链入口：title 与 aria-label 使用同一文案，随语言切换
+            const peachLink = document.getElementById('peachLink');
+            if (peachLink) {
+                const peachLabel = this.t('peachLabel');
+                peachLink.setAttribute('title', peachLabel);
+                peachLink.setAttribute('aria-label', peachLabel);
             }
         }
     }
