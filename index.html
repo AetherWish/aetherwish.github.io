@@ -8,8 +8,6 @@
     <title>翁法罗斯，续写「开拓」......然后，人们从昨日走向明天。</title>
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="preload" href="/font/XiaolaiMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-    <!-- 开场先隐藏控件，避免背景压暗前闪出工具栏与面板；10 秒后兜底显示，防止脚本异常把页面锁死。
-         主题在首帧读取，避免深色用户看到浅色控件闪一下。 -->
     <script>
         document.documentElement.classList.add('is-intro');
         try {
@@ -24,29 +22,21 @@
                 }
             }
         } catch (error) {
-            // localStorage 不可用时保持 HTML 上的默认浅色
         }
         window.setTimeout(function () {
             document.documentElement.classList.remove('is-intro', 'is-revealing');
         }, 10000);
     </script>
-    <!-- 页面加载时在控制台留下一句题记（两端的「」也算在文字里） -->
     <script>
         console.log('「汝将收梢于花开时 一如终结诞下起始」');
     </script>
 </head>
 <body>
-    <!-- 背景图层：全屏铺满的插画。
-         iOS / iPadOS Safari 不支持 background-attachment: fixed，
-         因此改用固定定位图层 + object-fit: cover（详见 css/styles.css 第 2 节）。
-         两层 .bg-layer 用于切换背景时交叉淡入，脚本只负责换 src 与 is-active。 -->
     <div class="page-background" aria-hidden="true">
         <img class="bg-layer is-active" src="/img/bg/philia093.webp" alt="" decoding="async" fetchpriority="high">
         <img class="bg-layer" alt="" decoding="async">
     </div>
 
-    <!-- 左上角外链入口：与右上角工具组共用一套圆形按钮样式，开场结束后一起淡入。
-         点击后在新标签页打开 reverie.cyrene.icu；无障碍标签随语言切换（见 js/translation.js）。 -->
     <div class="toolbar toolbar--start">
         <a id="peachLink" class="tool-btn tool-btn--icon"
            href="https://reverie.cyrene.icu/" target="_blank" rel="noopener noreferrer"
@@ -61,7 +51,6 @@
         </a>
     </div>
 
-    <!-- 右上角工具组：语言 / 背景 / 深浅色 / 音乐 / 全屏。开场结束后常驻。 -->
     <header class="toolbar">
         <button id="langToggle" class="tool-btn" type="button" aria-label="切换语言" title="切换语言">
             <svg class="tool-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -71,8 +60,6 @@
             <span id="langToggleText" class="lang-text">EN</span>
         </button>
 
-        <!-- 背景图库：点击按钮在下方展开缩略图，选择结果记在 localStorage。
-             图片清单由 scripts/build-backgrounds.mjs 扫描 img/bg/ 生成。 -->
         <div id="bgPicker" class="bg-picker">
             <button id="bgToggle" class="tool-btn tool-btn--icon" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="bgPanel" aria-label="切换背景" title="切换背景">
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
@@ -115,7 +102,6 @@
                 <span id="audioNumber" class="audio-number" aria-hidden="true">1</span>
             </button>
 
-            <!-- 音乐选择与播控面板：点击上方按钮在按钮下方展开 -->
             <div id="audioPanel" class="audio-panel" role="dialog" aria-label="音乐播放器" hidden>
                 <div class="audio-panel-head">
                     <span id="audioPanelTitle" class="audio-panel-title">音乐播放器</span>
@@ -175,7 +161,6 @@
 
     <main class="stage">
         <section id="countdownPanel" class="countdown-panel" data-mode="countdown" aria-labelledby="countdownTitle">
-            <!-- 时间模式：默认倒计时到 5.5 版本期间，可切换为从 4.7 版本起点的正计时 -->
             <div id="modeSwitch" class="mode-switch" role="group" aria-label="时间显示模式">
                 <button id="modeCountdown" class="mode-btn is-active" type="button" data-mode="countdown" aria-pressed="true">倒计时</button>
                 <button id="modeCountUp" class="mode-btn" type="button" data-mode="countup" aria-pressed="false">正计时</button>
@@ -205,7 +190,6 @@
                     <span id="secondsLabel" class="countdown-label">秒</span>
                 </span>
 
-                <!-- 计时说明：问号按钮，打开后按当前模式显示对应说明 -->
                 <button id="timeInfoToggle" class="countdown-info" type="button"
                         aria-haspopup="dialog" aria-controls="timeInfoDialog" aria-expanded="false"
                         title="查看计时说明" aria-label="查看计时说明">
@@ -221,7 +205,6 @@
                     <a href="mailto:philia093@cyrene.icu">网站建议与不良信息反馈</a> / <a href="/content-notice/">本站内容说明</a>
                 </p>
 
-                <!-- Website statistics using Busuanzi -->
                 <div class="statistics-container">
                     <span class="statistics-item">
                         <span id="totalViewsLabel">总访问量</span>
@@ -239,12 +222,10 @@
         </section>
     </main>
 
-    <!-- 开场：背景压暗，标题居中逐字出现；结束后淡出，交还倒计时面板与工具组 -->
     <div id="intro" class="intro">
         <p id="introTitle" class="intro-title"></p>
     </div>
 
-    <!-- 计时说明弹窗：内容由 js/script.js 按当前模式与语言填充 -->
     <dialog id="timeInfoDialog" class="info-dialog" aria-labelledby="timeInfoTitle" aria-describedby="timeInfoBody">
         <div class="info-card">
             <button id="timeInfoClose" class="info-close" type="button" aria-label="关闭">
@@ -257,7 +238,6 @@
         </div>
     </dialog>
 
-    <!-- Hidden audio elements for background audio -->
     <audio id="remembrance-audio" preload="metadata">
         <source src="/audio/remembrance.mp3" type="audio/mpeg">
     </audio>
@@ -271,7 +251,6 @@
     <script src="/js/translation.js"></script>
     <script src="/js/script.js"></script>
 
-    <!-- Website statistics using Busuanzi -->
     <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 </body>
 </html>
